@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read their own user doc
+      allow read: if request.auth != null && request.auth.uid == resource.data.uid;
+      // Admins can read/write all user docs
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      // Allow creating own user doc on first sign-in
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      // Allow updating own doc
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Tasks collection
+    match /tasks/{taskId} {
+      // Users can CRUD their own tasks
+      allow read, write: if request.auth != null && 
+        (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null && 
+        request.resource.data.userId == request.auth.uid;
+      // Admins can read all tasks
+      allow read: if request.auth != null &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

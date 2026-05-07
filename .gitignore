@@ -1,0 +1,52 @@
+# --- 依賴套件 (Dependencies) ---
+node_modules/
+jspm_packages/
+.pnp
+.pnp.js
+.env.local.example
+# --- Next.js 編譯產物 ---
+.next/
+out/
+build/
+
+# --- Webpack / 打包工具產物 ---
+dist/
+.cache/
+stats.json
+
+# --- 環境變數 (重要：保護隱私) ---
+# 包含由 Next.js 使用的環境變數檔案
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# --- 測試與日誌 (Logs & Testing) ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+coverage/
+.nyc_output
+
+# --- 編輯器與系統檔案 (Editor & System) ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# --- 其他工具暫存 ---
+.turbo/
+.vercel/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+next-env.d.ts

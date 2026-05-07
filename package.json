@@ -1,0 +1,33 @@
+{
+  "name": "todo-list-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 8080 --turbopack",
+    "build": "next build",
+    "start": "next start -p 8080",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@firebase/data-connect": "^0.7.0",
+    "@mui/icons-material": "^9.0.1",
+    "@mui/material": "^9.0.1",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "firebase": "^12.13.0",
+    "next": "^16.2.5",
+    "nodemailer": "^8.0.7",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "typescript": "^6.0.3",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.0",
+    "eslint": "^10.3.0",
+    "eslint-config-next": "^16.2.5"
+  }
+}
